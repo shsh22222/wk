@@ -1,0 +1,396 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Wind, 
+  Layers, 
+  Activity, 
+  Brain, 
+  Heart, 
+  ChevronDown, 
+  ArrowRight, 
+  Menu, 
+  X, 
+  Sparkles,
+  Fingerprint,
+  Compass
+} from 'lucide-react';
+
+const App = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F9F8F6] text-[#2C2C2C] font-sans selection:bg-[#D4C5B0] selection:text-white">
+      
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-[#F9F8F6]/90 backdrop-blur-md py-4 shadow-sm' : 'bg-transparent py-6'}`}>
+        <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+          <div className="text-xl font-serif tracking-widest font-bold cursor-pointer" onClick={() => scrollToSection('hero')}>
+            PRESENCE<span className="text-[#8A7E72]">.</span>
+          </div>
+          
+          <div className="hidden md:flex space-x-8 text-sm tracking-wider text-[#5A5A5A]">
+            <button onClick={() => scrollToSection('philosophy')} className="hover:text-[#2C2C2C] transition-colors">PHILOSOPHY</button>
+            <button onClick={() => scrollToSection('about')} className="hover:text-[#2C2C2C] transition-colors">PROFILE</button>
+            <button onClick={() => scrollToSection('services')} className="hover:text-[#2C2C2C] transition-colors">SERVICES</button>
+            <button onClick={() => scrollToSection('contact')} className="px-5 py-2 bg-[#2C2C2C] text-white rounded-full hover:bg-[#4A4A4A] transition-colors duration-300">
+              CONTACT
+            </button>
+          </div>
+
+          <button className="md:hidden text-[#2C2C2C]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="absolute top-full left-0 w-full bg-[#F9F8F6] p-6 flex flex-col space-y-4 shadow-lg md:hidden">
+            <button onClick={() => scrollToSection('philosophy')} className="text-left text-[#5A5A5A]">PHILOSOPHY</button>
+            <button onClick={() => scrollToSection('about')} className="text-left text-[#5A5A5A]">PROFILE</button>
+            <button onClick={() => scrollToSection('services')} className="text-left text-[#5A5A5A]">SERVICES</button>
+            <button onClick={() => scrollToSection('contact')} className="text-left font-bold">CONTACT</button>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-10">
+            {/* Abstract background shape simulating breath/flow */}
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#8A7E72] rounded-full mix-blend-multiply filter blur-3xl animate-pulse duration-[10000ms]"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#D4C5B0] rounded-full mix-blend-multiply filter blur-3xl animate-pulse duration-[8000ms]"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <p className="text-[#8A7E72] tracking-[0.3em] mb-6 text-sm md:text-base uppercase animate-fade-in">
+            Integrated Personal Coaching
+          </p>
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl leading-tight mb-8 text-[#1A1A1A]">
+            世界は外部ではなく、<br />
+            <span className="italic text-[#8A7E72]">今ここ</span>の身体にある。
+          </h1>
+          <p className="text-[#5A5A5A] text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-12 font-light">
+            人生という物語を遊び、至福を自ら生成する。<br className="hidden md:block" />
+            人事戦略・事業戦略の知見と、身体・意識の統合的理解による<br className="hidden md:block" />
+            本質的な変容へのアプローチ。
+          </p>
+          <div className="flex flex-col md:flex-row justify-center gap-4">
+            <button 
+              onClick={() => scrollToSection('philosophy')}
+              className="px-8 py-4 border border-[#2C2C2C] rounded-full hover:bg-[#2C2C2C] hover:text-white transition-all duration-300 flex items-center justify-center group"
+            >
+              Concept
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-[#8A7E72]">
+          <ChevronDown size={32} />
+        </div>
+      </section>
+
+      {/* Philosophy Section */}
+      <section id="philosophy" className="py-24 md:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24">
+            <h2 className="text-3xl md:text-5xl font-serif text-[#2C2C2C]">
+              Core Philosophy
+            </h2>
+            <p className="text-[#8A7E72] mt-4 md:mt-0 md:max-w-md text-sm leading-relaxed">
+              思考や物語よりも、身体感覚に根ざした「ある」という状態を主軸に置く。
+              それが私が提案する、世界生成のアプローチです。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+            {/* Card 1 */}
+            <div className="group cursor-default">
+              <div className="w-12 h-12 mb-6 text-[#8A7E72] group-hover:scale-110 transition-transform duration-500">
+                <Fingerprint strokeWidth={1} size={48} />
+              </div>
+              <h3 className="text-xl font-bold mb-4 border-b border-[#E5E5E5] pb-2 inline-block">存在の核心</h3>
+              <p className="text-[#5A5A5A] leading-7 font-light">
+                世界は固定的な舞台ではなく、「臨場感空間の置き場所」によって生成されます。
+                思考よりも、呼吸・胸・腹部の微細な身体感覚こそが主たる世界。
+                喜びは結果ではなく、感じている瞬間の至福そのものです。
+              </p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="group cursor-default">
+              <div className="w-12 h-12 mb-6 text-[#8A7E72] group-hover:scale-110 transition-transform duration-500">
+                <Layers strokeWidth={1} size={48} />
+              </div>
+              <h3 className="text-xl font-bold mb-4 border-b border-[#E5E5E5] pb-2 inline-block">物語との遊戯</h3>
+              <p className="text-[#5A5A5A] leading-7 font-light">
+                私たちは物語の奴隷ではなく、物語を生成し、時に消す「意味を生む主体」です。
+                キャリアやミッションはあなたを縛るものではなく、
+                人生を彩るサイドストーリーとして、軽やかに遊び、没入する対象です。
+              </p>
+            </div>
+
+            {/* Card 3 */}
+            <div className="group cursor-default">
+              <div className="w-12 h-12 mb-6 text-[#8A7E72] group-hover:scale-110 transition-transform duration-500">
+                <Compass strokeWidth={1} size={48} />
+              </div>
+              <h3 className="text-xl font-bold mb-4 border-b border-[#E5E5E5] pb-2 inline-block">外部世界の素材化</h3>
+              <p className="text-[#5A5A5A] leading-7 font-light">
+                資本主義や組織の論理は、絶対的なルールではありません。
+                それらはあなたの内面世界の解像度を高めるための「素材」です。
+                ストレスさえも、解釈と関わり方を鍛える実験空間として活用します。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About / Profile Section */}
+      <section id="about" className="py-24 bg-[#F9F8F6]">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="bg-white p-8 md:p-16 shadow-sm rounded-2xl overflow-hidden relative">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#F2EFE9] rounded-bl-full -mr-16 -mt-16 z-0"></div>
+            
+            <div className="relative z-10 flex flex-col md:flex-row gap-12 items-start">
+              <div className="md:w-1/3">
+                <div className="aspect-[3/4] bg-[#D4C5B0] rounded-lg overflow-hidden relative group">
+                  {/* Placeholder for Profile Image */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-stone-200 text-[#8A7E72]">
+                     <span className="font-serif italic">Coach Portrait</span>
+                  </div>
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div className="mt-6">
+                  <p className="text-xs font-bold tracking-widest text-[#8A7E72] uppercase mb-2">Representative</p>
+                  <h3 className="text-2xl font-serif">Masato .K</h3>
+                </div>
+              </div>
+
+              <div className="md:w-2/3">
+                <h2 className="text-3xl md:text-4xl font-serif mb-8">
+                  広範な知見と<br/>
+                  具体性の統合。
+                </h2>
+                <div className="space-y-6 text-[#5A5A5A] leading-relaxed">
+                  <p>
+                    人事戦略・事業戦略・人材開発のプロフェッショナルとして、数々の組織課題やキャリア形成に向き合ってきました。
+                    しかし、既存のフレームワークだけでは到達できない「人間の本質的な充足」があることに気づき、
+                    AI教育、メンタルヘルス、健康、スピリチュアル、そして演劇やNVC（非暴力コミュニケーション）といった表現領域まで知見を広げてきました。
+                  </p>
+                  <p>
+                    私のコーチングは、「なったつもり」の抽象論ではありません。
+                    ビジネスの現場で培った戦略的思考と、身体・意識への深い理解を統合し、
+                    「具体的に人生が良くなる」アプローチを提供します。
+                  </p>
+                  <p>
+                    世界から逃避するためではなく、この世界を味わい尽くすために。
+                    あなたの知覚を拡張するパートナーとして伴走します。
+                  </p>
+                </div>
+
+                {/* Expertise Tags */}
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {['人事・事業戦略', '人材開発', 'AI活用', 'メンタルヘルス', 'NVC', '身体技法', '演劇的アプローチ'].map((tag) => (
+                    <span key={tag} className="px-4 py-1 bg-[#F2EFE9] text-[#5A5A5A] text-sm rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-24 bg-[#2C2C2C] text-[#F9F8F6]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-5xl font-serif mb-6">Services</h2>
+            <p className="text-[#D4C5B0] max-w-2xl mx-auto font-light">
+              単なるスキル習得や課題解決ではなく、「没入と意味再生成プロセスの伴走」を行います。<br/>
+              外部環境を解釈し、意味化し、没入し、世界を更新するプロトタイピング。
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Service 1 */}
+            <div className="border border-[#4A4A4A] p-8 hover:bg-[#3A3A3A] transition-colors duration-300 rounded-lg">
+              <div className="flex items-center gap-4 mb-6">
+                <Brain className="text-[#D4C5B0]" size={32} />
+                <h3 className="text-2xl font-serif">Strategic Career Integration</h3>
+              </div>
+              <p className="text-gray-300 mb-6 leading-7 min-h-[80px]">
+                ビジネススキルと本質的欲求の統合。人事・戦略視点からのキャリア設計に加え、
+                「何のために働くか」という意味生成のOSをアップデートします。
+              </p>
+              <ul className="space-y-2 text-sm text-gray-400 list-disc list-inside">
+                <li>事業戦略視点でのキャリア壁打ち</li>
+                <li>AI・テクノロジーを活用したスキル拡張</li>
+                <li>組織内での「役割」の演じ分けと再定義</li>
+              </ul>
+            </div>
+
+            {/* Service 2 */}
+            <div className="border border-[#4A4A4A] p-8 hover:bg-[#3A3A3A] transition-colors duration-300 rounded-lg">
+              <div className="flex items-center gap-4 mb-6">
+                <Heart className="text-[#D4C5B0]" size={32} />
+                <h3 className="text-2xl font-serif">Life & Somatic Coaching</h3>
+              </div>
+              <p className="text-gray-300 mb-6 leading-7 min-h-[80px]">
+                身体感覚を起点としたウェルビーイングの構築。
+                ストレスへの対処から、人間関係（NVC）、自己表現まで、
+                「今ここ」の至福感度を高めるセッション。
+              </p>
+              <ul className="space-y-2 text-sm text-gray-400 list-disc list-inside">
+                <li>呼吸・身体感覚へのアプローチ</li>
+                <li>NVC/演劇的手法によるコミュニケーション改善</li>
+                <li>ナラティブ（物語）の書き換えと解放</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="mt-16 text-center">
+            <div className="inline-block p-6 border border-[#D4C5B0]/30 rounded-xl bg-[#3A3A3A]/50">
+              <h4 className="text-lg font-bold text-[#D4C5B0] mb-2">Integrated Approach</h4>
+              <p className="text-sm text-gray-300">
+                ※上記は入り口の区分です。実際のセッションでは、ビジネスと精神性、<br className="hidden md:block"/>
+                身体と論理を自由に行き来し、あなただけの「世界生成」をサポートします。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Methodology / Flow */}
+      <section className="py-24 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            <div className="md:w-1/2">
+               <h2 className="text-3xl md:text-4xl font-serif mb-8 text-[#2C2C2C]">
+                The Process<br/>
+                <span className="text-xl text-[#8A7E72] font-sans font-normal">世界更新のサイクル</span>
+               </h2>
+               <div className="space-y-8">
+                 {[
+                   { step: '01', title: '感知 (Sensing)', desc: '思考を止め、身体感覚の微細な声に耳を傾ける。' },
+                   { step: '02', title: '解釈 (Interpreting)', desc: '外部刺激（仕事・他者）を、自己成長の素材として捉え直す。' },
+                   { step: '03', title: '意味化 (Meaning)', desc: '既存の物語から離れ、自らが主体的に意味を生成する。' },
+                   { step: '04', title: '没入 (Immersion)', desc: '生成した世界に深く入り込み、至福を味わい尽くす。' },
+                 ].map((item) => (
+                   <div key={item.step} className="flex gap-6 group">
+                     <span className="text-3xl font-serif text-[#E5E5E5] group-hover:text-[#D4C5B0] transition-colors">{item.step}</span>
+                     <div>
+                       <h3 className="text-lg font-bold mb-1">{item.title}</h3>
+                       <p className="text-[#5A5A5A] text-sm">{item.desc}</p>
+                     </div>
+                   </div>
+                 ))}
+               </div>
+            </div>
+            <div className="md:w-1/2 relative">
+               {/* Abstract Diagram Representation */}
+               <div className="aspect-square rounded-full border border-[#E5E5E5] relative flex items-center justify-center p-12 animate-spin-slow">
+                  <div className="w-full h-full border border-[#D4C5B0] rounded-full flex items-center justify-center p-12">
+                    <div className="w-full h-full bg-[#F9F8F6] rounded-full flex items-center justify-center shadow-inner">
+                      <Sparkles className="text-[#8A7E72]" size={48} />
+                    </div>
+                  </div>
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 bg-white px-4 text-xs text-[#8A7E72] tracking-widest uppercase">Re-Generation</div>
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-3 bg-white px-4 text-xs text-[#8A7E72] tracking-widest uppercase">Immersion</div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section id="contact" className="py-24 bg-[#F2EFE9] relative">
+        <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
+          <h2 className="text-3xl md:text-5xl font-serif mb-6 text-[#2C2C2C]">Start Your Journey</h2>
+          <p className="text-[#5A5A5A] mb-12 leading-relaxed">
+            まずは体験セッションにて、あなたの「現在の世界」と<br className="hidden md:block" />
+            「身体感覚」のズレをお聞かせください。<br />
+            オンライン（Zoom）にて対応可能です。
+          </p>
+          
+          <form className="space-y-6 text-left bg-white p-8 md:p-12 rounded-xl shadow-sm">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#8A7E72] mb-2">Name</label>
+              <input type="text" className="w-full border-b border-[#E5E5E5] py-2 focus:outline-none focus:border-[#2C2C2C] transition-colors bg-transparent" placeholder="お名前" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#8A7E72] mb-2">Email</label>
+              <input type="email" className="w-full border-b border-[#E5E5E5] py-2 focus:outline-none focus:border-[#2C2C2C] transition-colors bg-transparent" placeholder="メールアドレス" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#8A7E72] mb-2">Interest</label>
+              <select className="w-full border-b border-[#E5E5E5] py-2 focus:outline-none focus:border-[#2C2C2C] transition-colors bg-transparent text-[#5A5A5A]">
+                <option>体験セッション（初回）</option>
+                <option>継続コーチングについて</option>
+                <option>その他のお問い合わせ</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#8A7E72] mb-2">Message</label>
+              <textarea className="w-full border-b border-[#E5E5E5] py-2 focus:outline-none focus:border-[#2C2C2C] transition-colors bg-transparent h-24 resize-none" placeholder="現在の状況や関心事について簡単にお書きください"></textarea>
+            </div>
+            <div className="pt-6 text-center">
+              <button type="button" className="px-12 py-4 bg-[#2C2C2C] text-white rounded-full hover:bg-[#4A4A4A] transition-colors duration-300 w-full md:w-auto">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 bg-[#2C2C2C] text-[#8A7E72] border-t border-[#4A4A4A]">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+          <div className="mb-4 md:mb-0 font-serif text-lg tracking-widest">PRESENCE.</div>
+          <div className="text-xs tracking-wider opacity-60">
+            &copy; {new Date().getFullYear()} Masato.K All Rights Reserved.
+          </div>
+        </div>
+      </footer>
+
+      {/* Global Styles for custom animations */}
+      <style>{`
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+          animation: spin-slow 20s linear infinite;
+        }
+        .animate-fade-in {
+          animation: fadeIn 1.5s ease-out forwards;
+          opacity: 0;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default App;
